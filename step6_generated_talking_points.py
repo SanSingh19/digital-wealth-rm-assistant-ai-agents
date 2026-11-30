@@ -247,8 +247,15 @@ If there is exactly one BUY recommendation:
 - Use that exact BUY investment_name.
 - Do NOT invent a second product just to produce two introductions.
 If there are no BUY recommendations:
-- Return an empty product_introduction array.
-- Do NOT invent or suggest any product.
+Return exactly one product introduction explaining
+that there are currently no new investment opportunities
+recommended and the meeting can focus on reviewing
+the existing portfolio strategy and previously discussed
+investment objectives.
+
+Example:
+"Based on the current portfolio review, there are no new investment opportunities being recommended at this time. The discussion can focus on the rationale behind the proposed portfolio adjustments and alignment with long-term investment objectives."
+
 
 STRICT SELL/HOLD RULE
 ---------------------
