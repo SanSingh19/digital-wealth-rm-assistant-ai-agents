@@ -2,26 +2,32 @@ import json
 from pathlib import Path
 from openai import OpenAI
 from datetime import datetime
+from moviepy import VideoFileClip
+from pathlib import Path
 
 from models import (
     Client,
+    Meeting,
+    MeetingRecording,
     ClientMeetingSummary,
     init_db,
     get_session_factory
 )
-from langchain_openai import ChatOpenAI
+# from langchain_openai import ChatOpenAI
+from langchain_anthropic import ChatAnthropic
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import PydanticOutputParser
 from pydantic import BaseModel, Field
+import azure.cognitiveservices.speech as speechsdk
 import httpx
 
-from config.settings import DATABASE_URL, OPENAI_API_KEY
+from config.settings import DATABASE_URL, OPENAI_API_KEY, ANTHROPIC_API_KEY,CLAUDE_MODEL, ANTHROPIC_BASE_URL, AZURE_SPEECH_KEY, AZURE_SPEECH_REGION
 
-openai_client = OpenAI(
-    api_key=OPENAI_API_KEY,
-    http_client=httpx.Client(verify=False),
-)
 
+# openai_client = OpenAI(
+#     api_key=OPENAI_API_KEY,
+#     http_client=httpx.Client(verify=False),
+# )
 
 # ---------------- OUTPUT SCHEMA ----------------
 
@@ -64,8 +70,13 @@ Instructions:
 5. Extract important questions specifically asked by the client.
 6. Consolidate duplicate or similar client questions.
 7. Do not invent information that is not present in the transcript.
-8. Keep the complete summary concise and within 80 words.
-9. Keep the client questions to 30 words.
+
+STRICT RULES:
+
+- The combined content of "main_discussion_points" must be concise and between 40 and 50 words total.
+- The combined content of "client_questions" must be concise and between 20 and 25 words total.
+- If there are many discussion points, merge related items into fewer summarized summary.
+- Do not exceed the word limits under any circumstance.
 
 Meeting Transcript
 
@@ -77,65 +88,167 @@ Meeting Transcript
 
 # ---------------- LLM ----------------
 
-llm = ChatOpenAI(
-    model="gpt-4o",
-    temperature=0.2,
-    api_key=OPENAI_API_KEY,
-    http_client=httpx.Client(verify=False),
+# llm = ChatOpenAI(
+#     model="gpt-4o",
+#     temperature=0.2,
+#     api_key=OPENAI_API_KEY,
+#     http_client=httpx.Client(verify=False),
+# )
+llm = ChatAnthropic(
+    model=CLAUDE_MODEL,
+#     temperature=0.2,
+    api_key=ANTHROPIC_API_KEY,
+    base_url=ANTHROPIC_BASE_URL,
 )
+
 
 chain = PROMPT | llm | PARSER
 
 
-# ---------------- LOAD AUDIO ----------------
-def load_meeting(client_code, meeting_date):
+def extract_audio_from_video(video_path):
 
-    path = (
-        Path("meetings")
-        / client_code
-        / f"{meeting_date.strftime('%Y-%m-%d')}.mp4"
-    )
+    video_path = Path(video_path)
 
-    if not path.exists():
-        return None
+    audio_path = video_path.with_suffix(".wav")
 
-    with open(path, "rb") as audio_file:
-        transcript = openai_client.audio.transcriptions.create(
-            model="gpt-4o-mini-transcribe",
-            file=audio_file
+    with VideoFileClip(str(video_path)) as video:
+
+        if video.audio is None:
+            raise Exception(
+                f"No audio track found in {video_path}"
+            )
+
+        video.audio.write_audiofile(
+            str(audio_path),
+            codec="pcm_s16le",
+            fps=16000,
+            logger=None
         )
 
-    return transcript.text
+    print(
+        f"Audio extracted successfully: {audio_path}"
+    )
 
-def get_meeting_dates_from_folder(client_code: str):
+    return str(audio_path)
 
-    client_folder = Path("meetings") / client_code
 
-    if not client_folder.exists():
-        print(f"No meeting folder found for {client_code}: {client_folder}")
-        return []
+# ---------------- AZURE TRANSCRIPTION ----------------
+# def transcribe_audio(audio_file_path):
 
-    meeting_dates = []
+#     print("Testing file:", audio_file_path)
 
-    for meeting_file in client_folder.glob("*.mp4"):
-        try:
-            meeting_date = datetime.strptime(
-                meeting_file.stem,
-                "%Y-%m-%d"
-            ).date()
+#     speech_config = speechsdk.SpeechConfig(
+#         subscription=AZURE_SPEECH_KEY,
+#         region=AZURE_SPEECH_REGION
+#     )
 
-            meeting_dates.append(meeting_date)
+#     audio_input = speechsdk.audio.AudioConfig(
+#         filename=audio_file_path
+#     )
 
-        except ValueError:
-            print(f"Skipping invalid file: {meeting_file.name}")
+#     print("Audio config created")
 
-    return sorted(meeting_dates, reverse=True)
+#     speech_recognizer = speechsdk.SpeechRecognizer(
+#         speech_config=speech_config,
+#         audio_config=audio_input
+#     )
+
+#     print("Recognizer created")
+
+#     result = speech_recognizer.recognize_once()
+
+#     print(result.text)
+
+#     return result.text
+
+def transcribe_audio(audio_file_path):
+
+    speech_config = speechsdk.SpeechConfig(
+        subscription=AZURE_SPEECH_KEY,
+        region=AZURE_SPEECH_REGION
+    )
+
+    audio_config = speechsdk.audio.AudioConfig(
+        filename=audio_file_path
+    )
+
+    speech_recognizer = speechsdk.SpeechRecognizer(
+        speech_config=speech_config,
+        audio_config=audio_config
+    )
+
+    transcript_parts = []
+
+    done = False
+
+    def recognized(evt):
+        if evt.result.text:
+            transcript_parts.append(evt.result.text)
+
+    def stop_cb(evt):
+        nonlocal done
+        done = True
+
+    speech_recognizer.recognized.connect(recognized)
+    speech_recognizer.session_stopped.connect(stop_cb)
+    speech_recognizer.canceled.connect(stop_cb)
+
+    speech_recognizer.start_continuous_recognition()
+
+    import time
+
+    while not done:
+        time.sleep(0.5)
+
+    speech_recognizer.stop_continuous_recognition()
+
+    transcript = " ".join(transcript_parts)
+
+    print("Transcript Length:", len(transcript))
+    print(transcript[:2000])
+
+    return transcript
+
+# ---------------- LOAD AUDIO ----------------
+def load_meeting(
+        session,
+        meeting_id
+):
+
+    recording = (
+        session.query(MeetingRecording)
+        .filter(
+            MeetingRecording.meeting_id == meeting_id
+        )
+        .first()
+    )
+
+    if not recording:
+        return None
+
+    file_path = recording.blob_name
+    print(f"Original File: {file_path}")
+    if not Path(file_path).exists():
+        raise FileNotFoundError(
+            f"Recording not found: {file_path}"
+        )
+    if file_path.lower().endswith(".mp4"):
+        audio_file_path = extract_audio_from_video( file_path)
+    else:
+        audio_file_path = file_path
+    transcript = transcribe_audio(audio_file_path)
+    print("\nTranscript Generated\n")
+    print(transcript[:1000])
+    return transcript
 
 # ---------------- GENERATE SUMMARY ----------------
 
-def generate_meeting_summary(client_code: str, meeting_date):
+def generate_meeting_summary(session, meeting_id, meeting_date):
 
-    meeting_text = load_meeting(client_code, meeting_date)
+    meeting_text = load_meeting(
+        session,
+        meeting_id
+    )
 
     if meeting_text is None:
         return {
@@ -156,7 +269,7 @@ def generate_meeting_summary(client_code: str, meeting_date):
     }
 
 
-def generate_client_meeting_summary(client_ids=None):
+def generate_client_meeting_summary(client_ids=None, meeting_id=None):
 
     engine = init_db(DATABASE_URL)
     Session = get_session_factory(engine)
@@ -176,39 +289,89 @@ def generate_client_meeting_summary(client_ids=None):
 
             print(f"\nGenerating summary for {db_client.client_code}")
 
-            meeting_dates = get_meeting_dates_from_folder(db_client.client_code)
+            recordings_query = (
+                session.query(MeetingRecording)
+                .filter(
+                    MeetingRecording.client_id == str(db_client.id)
+                )
+            )
 
-            for meeting_date in meeting_dates:
+            if meeting_id:
+                recordings_query = recordings_query.filter(
+                    MeetingRecording.meeting_id == meeting_id
+                )
 
-                existing_summary = (
-                    session.query(ClientMeetingSummary)
+            recordings = recordings_query.all()
+
+            for recording in recordings:
+
+
+                meeting = (
+                    session.query(Meeting)
                     .filter(
-                        ClientMeetingSummary.client_id == db_client.id,
-                        ClientMeetingSummary.last_meeting_date == meeting_date
+                        Meeting.id == recording.meeting_id
                     )
                     .first()
                 )
 
-                if existing_summary:
-                    # Summary already exists, so do not create another one
-                    row = existing_summary
+                if not meeting:
+                    continue
 
+                meeting_date = meeting.date
+
+                existing_summary = (
+                    session.query(ClientMeetingSummary)
+                    .filter(
+                        ClientMeetingSummary.meeting_id == recording.meeting_id
+                    )
+                    .first()
+                )
+
+                summary = generate_meeting_summary(
+                    session,
+                    recording.meeting_id,
+                    meeting_date
+                )
+
+                if existing_summary:
+
+                    existing_summary.last_meeting_date = (summary["last_meeting_date"])
+                    existing_summary.main_discussion_points = (
+                        summary["main_discussion_points"]
+                    )
+                    existing_summary.client_questions = (
+                        summary["client_questions"]
+                    )
                 else:
-                    # Summary does not exist, so generate and save it
-                    summary = generate_meeting_summary(
-                        db_client.client_code,
+                    existing_summary = ClientMeetingSummary(
+                        rm_id=db_client.rm_id,
+                        client_id=db_client.id,
+                        meeting_id=recording.meeting_id,
+                        last_meeting_date=summary["last_meeting_date"],
+                        main_discussion_points=summary["main_discussion_points"],
+                        client_questions=summary["client_questions"]
+                    )
+                    session.add(existing_summary)
+
+                session.commit()
+
+                summary = generate_meeting_summary(
+                        session,
+                        recording.meeting_id,
                         meeting_date
                     )
 
-                    row = ClientMeetingSummary(
+
+                row = ClientMeetingSummary(
                         rm_id=db_client.rm_id,
                         client_id=db_client.id,
+                        meeting_id=recording.meeting_id,
                         last_meeting_date=summary["last_meeting_date"],
                         main_discussion_points=summary["main_discussion_points"],
                         client_questions=summary["client_questions"]
                     )
 
-                    session.add(row)
+                session.add(row)
 
                 results[db_client.id] = row
 

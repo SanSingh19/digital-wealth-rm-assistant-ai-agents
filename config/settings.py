@@ -72,6 +72,9 @@ ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "sk-ant-your-anthropic-key-he
 CLAUDE_MODEL = os.getenv( "CLAUDE_MODEL", "claude-sonnet-5-5")
 ANTHROPIC_FOUNDRY_RESOURCE = os.getenv("ANTHROPIC_FOUNDRY_RESOURCE", "claude2026-resource")
 ANTHROPIC_BASE_URL = f"https://{ANTHROPIC_FOUNDRY_RESOURCE}.services.ai.azure.com/anthropic"
+# Azure Speech-to-Text
+AZURE_SPEECH_KEY = os.getenv("AZURE_SPEECH_KEY")
+AZURE_SPEECH_REGION = os.getenv( "AZURE_SPEECH_REGION","eastus")
 
 # ── Scheduler ─────────────────────────────────
 SCHEDULE_INTERVAL_MINUTES = 1440    # how often the full pipeline runs(1 Day)

@@ -283,6 +283,10 @@ class Client(Base):
         cascade="all, delete-orphan"
     )
 
+    recordings = relationship(
+        "MeetingRecording"
+    )
+
 #     outlook = relationship(
 #         "ClientOutlook",
 #         back_populates="client",
@@ -381,6 +385,17 @@ class Meeting(Base):
         "Brief",
         back_populates="meeting",
         cascade="all, delete-orphan"
+    )
+
+    recordings = relationship(
+        "MeetingRecording",
+        back_populates="meeting",
+        cascade="all, delete-orphan"
+    )
+
+    meeting_summaries = relationship(
+        "ClientMeetingSummary",
+        back_populates="meeting"
     )
 
 # ---------------- Brief ----------------
@@ -490,6 +505,12 @@ class ClientMeetingSummary(Base):
             nullable=False
         )
 
+    meeting_id = Column(
+        Integer,
+        ForeignKey("meetings.id"),
+        nullable=False
+    )
+
     main_discussion_points = Column(JSON)
     last_meeting_date = Column(Date)
     client_questions = Column(JSON)
@@ -505,6 +526,68 @@ class ClientMeetingSummary(Base):
                 "Client",
                 back_populates="client_summary"
             )
+
+    meeting = relationship(
+                "Meeting",
+                back_populates="meeting_summaries"
+            )
+
+
+class MeetingRecording(Base):
+
+    __tablename__ = "meeting_recordings"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        autoincrement=True
+    )
+
+    meeting_id = Column(
+        Integer,
+        ForeignKey("meetings.id"),
+        nullable=False
+    )
+
+    client_id = Column(
+        String,
+        ForeignKey("clients.id"),
+        nullable=False
+    )
+
+    container_name = Column(
+        String(255),
+        nullable=False
+    )
+
+    blob_name = Column(
+        String(1000),
+        nullable=False
+    )
+
+    file_name = Column(
+        String(255),
+        nullable=False
+    )
+
+    status = Column(
+        String(50),
+        default="UPLOADED"
+    )
+
+    uploaded_at = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
+
+    meeting = relationship(
+        "Meeting",
+        back_populates="recordings"
+    )
+
+    client = relationship(
+        "Client"
+    )
 
 class Account(Base):
     __tablename__ = "accounts"
