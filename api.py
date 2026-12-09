@@ -124,6 +124,9 @@ class MeetingOut(BaseModel):
     location: Optional[str]
     platform: Optional[str]
 
+class MeetingSummaryRequest(BaseModel):
+    client_id: int
+    meeting_id: int
 
 class MeetingSummaryOut(BaseModel):
     main_discussion_points: Optional[list]
@@ -458,6 +461,19 @@ def get_client_meeting_summary(brief_id: int, db: Session = Depends(get_db)):
         last_meeting_date      = s.last_meeting_date,
     )
 
+@app.post("/generate-meeting-summary")
+def generate_meeting_summary_api(request: MeetingSummaryRequest):
+
+    generate_client_meeting_summary(
+        client_ids=[request.client_id],
+        meeting_id=request.meeting_id
+    )
+
+    return {
+        "status": "SUCCESS",
+        "client_id": request.client_id,
+        "meeting_id": request.meeting_id
+    }
 
 @app.get("/clients/{client_id}/transactions", response_model=list[TransactionOut])
 def get_client_transactions(client_id: int, db: Session = Depends(get_db)):

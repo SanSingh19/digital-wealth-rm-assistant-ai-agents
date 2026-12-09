@@ -210,24 +210,11 @@ def transcribe_audio(audio_file_path):
     return transcript
 
 # ---------------- LOAD AUDIO ----------------
-def load_meeting(
-        session,
-        meeting_id
-):
 
-    recording = (
-        session.query(MeetingRecording)
-        .filter(
-            MeetingRecording.meeting_id == meeting_id
-        )
-        .first()
-    )
-
-    if not recording:
-        return None
+def load_meeting(recording):
 
     file_path = recording.blob_name
-    print(f"Original File: {file_path}")
+    print(f"Using Selected Recording: {file_path}")
     if not Path(file_path).exists():
         raise FileNotFoundError(
             f"Recording not found: {file_path}"
@@ -243,12 +230,12 @@ def load_meeting(
 
 # ---------------- GENERATE SUMMARY ----------------
 
-def generate_meeting_summary(session, meeting_id, meeting_date):
+def generate_meeting_summary(recording, meeting_date):
 
-    meeting_text = load_meeting(
-        session,
-        meeting_id
-    )
+    print("Generating summary from recording ID:", recording.id)
+    print("Recording path:", recording.blob_name)
+
+    meeting_text = load_meeting(recording)
 
     if meeting_text is None:
         return {
@@ -270,6 +257,11 @@ def generate_meeting_summary(session, meeting_id, meeting_date):
 
 
 def generate_client_meeting_summary(client_ids=None, meeting_id=None):
+
+    print("========== STEP 7 START ==========")
+    print("client_ids =", client_ids)
+    print("meeting_id =", meeting_id)
+    print("==================================")
 
     engine = init_db(DATABASE_URL)
     Session = get_session_factory(engine)
@@ -301,81 +293,103 @@ def generate_client_meeting_summary(client_ids=None, meeting_id=None):
                     MeetingRecording.meeting_id == meeting_id
                 )
 
-            recordings = recordings_query.all()
+            recording = (
+                recordings_query
+                .order_by(
+                    MeetingRecording.uploaded_at.desc()
+                )
+                .first()
+            )
+            print(
+                "Selected Recording:",
+                recording.id if recording else None,
+                recording.meeting_id if recording else None,
+                recording.blob_name if recording else None
+            )
 
-            for recording in recordings:
 
+            if not recording:
+                print(f"No recording found for client {db_client.id}")
+                continue
 
-                meeting = (
-                    session.query(Meeting)
-                    .filter(
-                        Meeting.id == recording.meeting_id
-                    )
-                    .first()
+            # Fetch meeting details
+            meeting = (
+                session.query(Meeting)
+                .filter(
+                    Meeting.id == recording.meeting_id
+                )
+                .first()
+            )
+
+            if not meeting:
+                print(f"No meeting found for ID {recording.meeting_id}")
+                continue
+
+            meeting_date = meeting.date
+
+            # Check whether summary already exists
+            existing_summary = (
+                session.query(ClientMeetingSummary)
+                .filter(
+                    ClientMeetingSummary.meeting_id
+                    == recording.meeting_id
+                )
+                .first()
+            )
+
+            print("Recording ID:", recording.id)
+            print("Meeting ID:", recording.meeting_id)
+            print("Meeting Date:", meeting_date)
+            print("Recording Path:", recording.blob_name)
+
+            # Generate meeting summary
+            print("Starting meeting summary generation...")
+
+            summary = generate_meeting_summary(
+                recording,
+                meeting_date
+            )
+
+            print("Meeting summary generated successfully")
+            print("Summary:", summary)
+
+            # Update existing summary or insert a new one
+            if existing_summary:
+
+                print("Updating existing meeting summary")
+
+                existing_summary.last_meeting_date = (
+                    summary["last_meeting_date"]
                 )
 
-                if not meeting:
-                    continue
-
-                meeting_date = meeting.date
-
-                existing_summary = (
-                    session.query(ClientMeetingSummary)
-                    .filter(
-                        ClientMeetingSummary.meeting_id == recording.meeting_id
-                    )
-                    .first()
+                existing_summary.main_discussion_points = (
+                    summary["main_discussion_points"]
                 )
 
-                summary = generate_meeting_summary(
-                    session,
-                    recording.meeting_id,
-                    meeting_date
+                existing_summary.client_questions = (
+                    summary["client_questions"]
                 )
 
-                if existing_summary:
+            else:
 
-                    existing_summary.last_meeting_date = (summary["last_meeting_date"])
-                    existing_summary.main_discussion_points = (
-                        summary["main_discussion_points"]
-                    )
-                    existing_summary.client_questions = (
-                        summary["client_questions"]
-                    )
-                else:
-                    existing_summary = ClientMeetingSummary(
-                        rm_id=db_client.rm_id,
-                        client_id=db_client.id,
-                        meeting_id=recording.meeting_id,
-                        last_meeting_date=summary["last_meeting_date"],
-                        main_discussion_points=summary["main_discussion_points"],
-                        client_questions=summary["client_questions"]
-                    )
-                    session.add(existing_summary)
+                print("Inserting new meeting summary")
 
-                session.commit()
+                existing_summary = ClientMeetingSummary(
+                    rm_id=db_client.rm_id,
+                    client_id=db_client.id,
+                    meeting_id=recording.meeting_id,
+                    last_meeting_date=summary["last_meeting_date"],
+                    main_discussion_points=summary[
+                        "main_discussion_points"
+                    ],
+                    client_questions=summary["client_questions"]
+                )
+                session.add(existing_summary)
 
-                summary = generate_meeting_summary(
-                        session,
-                        recording.meeting_id,
-                        meeting_date
-                    )
-
-
-                row = ClientMeetingSummary(
-                        rm_id=db_client.rm_id,
-                        client_id=db_client.id,
-                        meeting_id=recording.meeting_id,
-                        last_meeting_date=summary["last_meeting_date"],
-                        main_discussion_points=summary["main_discussion_points"],
-                        client_questions=summary["client_questions"]
-                    )
-
-                session.add(row)
-
-                results[db_client.id] = row
-
-        session.commit()
+            # Save changes
+            session.commit()
+            print("Meeting summary saved successfully")
+            results[db_client.id] = existing_summary
 
     return results
 
