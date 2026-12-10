@@ -131,6 +131,7 @@ class MeetingSummaryRequest(BaseModel):
 class MeetingSummaryOut(BaseModel):
     main_discussion_points: Optional[list]
     client_questions:       Optional[list]
+    action_items:           Optional[list]
     last_meeting_date:      Optional[date]
 
 
@@ -440,25 +441,44 @@ def get_client_meeting(client_id: int, db: Session = Depends(get_db)):
     return MeetingOut(title=m.title, date=m.date, location=m.location, platform=m.platform)
 
 
-@app.get("/briefs/{brief_id}/meeting-summary", response_model=MeetingSummaryOut)
-def get_client_meeting_summary(brief_id: int, db: Session = Depends(get_db)):
-    """Last meeting discussion points and client questions."""
-    brief = _brief_or_404(
-        db,
-        brief_id
-    )
+# @app.get("/briefs/{brief_id}/meeting-summary", response_model=MeetingSummaryOut)
+# def get_client_meeting_summary(brief_id: int, db: Session = Depends(get_db)):
+#     """Last meeting discussion points and client questions."""
+#     brief = _brief_or_404(
+#         db,
+#         brief_id
+#     )
+#
+#     s = (
+#         db.query(ClientMeetingSummary)
+#         .filter_by(brief_id=brief.id)
+#         .first()
+#     )
+#     if not s:
+#         raise HTTPException(status_code=404, detail="No meeting summary found")
+#     return MeetingSummaryOut(
+#         main_discussion_points = s.main_discussion_points,
+#         client_questions       = s.client_questions,
+#         last_meeting_date      = s.last_meeting_date,
+#     )
 
-    s = (
+@app.get("/meetings/{meeting_id}/meeting-summary",response_model=MeetingSummaryOut)
+def get_meeting_summary(meeting_id: int,db: Session = Depends(get_db)):
+
+    summary = (
         db.query(ClientMeetingSummary)
-        .filter_by(brief_id=brief.id)
+        .filter(ClientMeetingSummary.meeting_id == meeting_id)
         .first()
     )
-    if not s:
-        raise HTTPException(status_code=404, detail="No meeting summary found")
+
+    if not summary:
+        raise HTTPException( status_code=404, detail="No meeting summary found")
+
     return MeetingSummaryOut(
-        main_discussion_points = s.main_discussion_points,
-        client_questions       = s.client_questions,
-        last_meeting_date      = s.last_meeting_date,
+        main_discussion_points=summary.main_discussion_points,
+        client_questions=summary.client_questions,
+        action_items=summary.action_items,
+        last_meeting_date=summary.last_meeting_date
     )
 
 @app.post("/generate-meeting-summary")

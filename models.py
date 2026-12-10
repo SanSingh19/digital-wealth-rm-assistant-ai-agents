@@ -514,6 +514,7 @@ class ClientMeetingSummary(Base):
     main_discussion_points = Column(JSON)
     last_meeting_date = Column(Date)
     client_questions = Column(JSON)
+    action_items = Column(JSON)
     is_approved = Column(Boolean,nullable=False,default=False)
     approved_datetime = Column(DateTime,nullable=True)
 

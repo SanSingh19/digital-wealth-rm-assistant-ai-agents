@@ -1775,7 +1775,7 @@ def seed_all_clients():
 #             },
             {
                 "client_code": "AB345678",
-                "date": date(2026, 12, 10),
+                "date": date(2026, 12, 31),
                 "time": time(15, 0)
             },
 
@@ -1799,7 +1799,7 @@ def seed_all_clients():
 #             },
             {
                 "client_code": "CD901234",
-                "date": date(2026, 12, 11),
+                "date": date(2026, 12, 30),
                 "time": time(14, 0)
             }
         ]

@@ -45,6 +45,10 @@ class MeetingSummary(BaseModel):
         description="Questions asked by client"
     )
 
+    action_items: list[str] = Field(
+            description="Agreed actions, follow-ups, preference updates and next meeting commitments"
+        )
+
 
 # ---------------- PARSER ----------------
 
@@ -70,6 +74,17 @@ Instructions:
 5. Extract important questions specifically asked by the client.
 6. Consolidate duplicate or similar client questions.
 7. Do not invent information that is not present in the transcript.
+8. Extract agreed action items discussed during the meeting.
+
+Action items include:
+- Preference or bandwidth updates requested by the client.
+- Follow-up activities to be completed by the RM.
+- Reports, proposals or recommendations to be shared.
+- Portfolio changes that were agreed.
+- Next meeting scheduling commitments.
+
+Do not include general discussion.
+Only include actual commitments, agreed actions, or follow-up tasks.
 
 STRICT RULES:
 
@@ -77,6 +92,9 @@ STRICT RULES:
 - The combined content of "client_questions" must be concise and between 20 and 25 words total.
 - If there are many discussion points, merge related items into fewer summarized summary.
 - Do not exceed the word limits under any circumstance.
+- The combined content of "action_items" must be concise and between 20 and 35 words total.
+- Extract a maximum of 3 action items.
+- Prioritize preference updates and next meeting scheduling when present.
 
 Meeting Transcript
 
@@ -241,7 +259,9 @@ def generate_meeting_summary(recording, meeting_date):
         return {
             "last_meeting_date": "No previous meeting",
             "main_discussion_points": [],
-            "client_questions": []
+            "client_questions": [],
+            "action_items": []
+
         }
 
     result = chain.invoke({
@@ -252,7 +272,8 @@ def generate_meeting_summary(recording, meeting_date):
     return {
         "last_meeting_date": meeting_date,
         "main_discussion_points": result.main_discussion_points,
-        "client_questions": result.client_questions
+        "client_questions": result.client_questions,
+        "action_items": result.action_items
     }
 
 
@@ -370,6 +391,10 @@ def generate_client_meeting_summary(client_ids=None, meeting_id=None):
                     summary["client_questions"]
                 )
 
+                existing_summary.action_items = (
+                    summary["action_items"]
+                )
+
             else:
 
                 print("Inserting new meeting summary")
@@ -379,10 +404,9 @@ def generate_client_meeting_summary(client_ids=None, meeting_id=None):
                     client_id=db_client.id,
                     meeting_id=recording.meeting_id,
                     last_meeting_date=summary["last_meeting_date"],
-                    main_discussion_points=summary[
-                        "main_discussion_points"
-                    ],
-                    client_questions=summary["client_questions"]
+                    main_discussion_points=summary["main_discussion_points"],
+                    client_questions=summary["client_questions"],
+                    action_items=summary["action_items"]
                 )
                 session.add(existing_summary)
 
