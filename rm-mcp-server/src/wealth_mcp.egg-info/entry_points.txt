@@ -1,0 +1,2 @@
+[console_scripts]
+wealth-mcp = wealth_mcp.server:main

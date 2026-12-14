@@ -1,0 +1,10 @@
+{
+  "clientId" : "CD901234",
+  "name" : "Priya Sharma",
+  "age" : 40,
+  "profession" : "AI Engineer",
+  "riskProfile" : "Conservative",
+  "esgPreference" : "Standard",
+  "serviceModel" : "Advisory - Active Advice",
+  "investmentGoals" : [ "Wealth Growth" ]
+}

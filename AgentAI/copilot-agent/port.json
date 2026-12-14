@@ -1,0 +1,31 @@
+{
+  "clientId" : 2,
+  "rmId" : "1001",
+  "portfolioMarketValue" : "€7.39M EUR",
+  "assetAllocation" : [ {
+    "assetClass" : "EQUITY",
+    "current" : "47.48%",
+    "bandwidth" : "20% - 35%",
+    "inRange" : "NO"
+  }, {
+    "assetClass" : "FIXED_INCOME",
+    "current" : "34.26%",
+    "bandwidth" : "40% - 55%",
+    "inRange" : "NO"
+  }, {
+    "assetClass" : "REAL_ESTATE",
+    "current" : "7.30%",
+    "bandwidth" : "5% - 15%",
+    "inRange" : "YES"
+  }, {
+    "assetClass" : "ALTERNATIVES",
+    "current" : "4.19%",
+    "bandwidth" : "2% - 8%",
+    "inRange" : "YES"
+  }, {
+    "assetClass" : "LIQUIDITY",
+    "current" : "6.76%",
+    "bandwidth" : "5% - 12%",
+    "inRange" : "YES"
+  } ]
+}

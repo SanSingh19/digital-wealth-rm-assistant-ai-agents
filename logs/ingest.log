@@ -4602,3 +4602,435 @@ STEP 1 DONE -> 1 new articles ingested
 2026-07-21 12:45:18,574  INFO      Completed talking-point generation for 3 client(s)
 2026-07-21 12:45:18,574  INFO      --------------------------------------------------
 2026-07-21 12:45:18,574  INFO      [Step 7] Done.
+2026-12-14 13:07:54,819  INFO      
++==========================================================+
+2026-12-14 13:07:54,819  INFO      |  FINANCE PIPELINE RUN  -  2026-12-14 07:37:54 UTC  |
+2026-12-14 13:07:54,820  INFO      +==========================================================+
+
+2026-12-14 13:07:54,820  INFO      ============================================================
+2026-12-14 13:07:54,820  INFO      STEP 1 - INGESTION  START
+2026-12-14 13:07:54,820  INFO      ============================================================
+2026-12-14 13:07:54,826  INFO      Fetching RSS -> Yahoo Finance  (https://finance.yahoo.com/news/rssindex)
+2026-12-14 13:07:57,261  ERROR       Live fetch failed for Yahoo Finance: 404 Client Error: Not Found for url: https://finance.yahoo.com/news/rssindex
+2026-12-14 13:07:57,283  INFO        Processing 0 / 0 entries from Yahoo Finance
+2026-12-14 13:07:57,308  INFO      Fetching RSS -> Yahoo Finance Markets  (https://feeds.finance.yahoo.com/rss/2.0/headline?region=US&lang=en-US)
+2026-12-14 13:07:58,513  ERROR       Live fetch failed for Yahoo Finance Markets: 400 Client Error: Bad Request for url: https://feeds.finance.yahoo.com/rss/2.0/headline?region=US&lang=en-US
+2026-12-14 13:07:58,525  INFO        Processing 0 / 0 entries from Yahoo Finance Markets
+2026-12-14 13:07:58,527  INFO      Fetching RSS -> Markets News  (https://feeds.content.dowjones.io/public/rss/mw_topstories)
+2026-12-14 13:07:59,286  INFO        Raw XML saved -> markets_news_20261214_073758.xml  (8237 bytes)
+2026-12-14 13:07:59,321  INFO        Parsed 10 entries
+2026-12-14 13:07:59,335  INFO        Processing 10 / 10 entries from Markets News
+2026-12-14 13:07:59,856  INFO        >> summary generated (81 chars)
+2026-12-14 13:07:59,860  INFO        >> saved  i_work_full_time_i_have_a_4000_a_month_income_and_146000_in_debt_at_69_how_do_i___2d8b85ac.json
+2026-12-14 13:08:00,142  INFO        >> DB update id=3 title='‘I work full time’: I have a $4,000-a-month income and ...'
+2026-12-14 13:08:00,152  INFO        >> DB insert  id=3  title='‘I work full time’: I have a $4,000-a-month income and ...'
+2026-12-14 13:08:00,490  INFO        >> summary generated (48 chars)
+2026-12-14 13:08:00,492  INFO        >> saved  my_wife_and_i_bought_a_beach_house_in_orange_county_15_years_ago_heres_why_i_reg__48fe724f.json
+2026-12-14 13:08:00,503  INFO        >> DB insert  id=23  title='My wife and I bought a beach house in Orange County 15 ...'
+2026-12-14 13:08:00,688  INFO        >> summary generated (55 chars)
+2026-12-14 13:08:00,690  INFO        >> saved  im_giving_my_grandkids_money_when_they_turn_25_and_the_rest_when_i_die_is_that_a__0f6175ca.json
+2026-12-14 13:08:00,692  INFO        >> DB insert  id=24  title='I’m giving my grandkids money when they turn 25 — and t...'
+2026-12-14 13:08:00,878  INFO        >> summary generated (78 chars)
+2026-12-14 13:08:00,880  INFO        >> saved  im_55_inherited_an_850000_ira_and_owe_300000_on_my_house_at_55_should_i_pay_off___2129830f.json
+2026-12-14 13:08:00,881  INFO        >> DB update id=8 title='I’m 55, inherited an $850,000 IRA and owe $300,000 on m...'
+2026-12-14 13:08:00,882  INFO        >> DB insert  id=8  title='I’m 55, inherited an $850,000 IRA and owe $300,000 on m...'
+2026-12-14 13:08:02,072  INFO        >> summary generated (90 chars)
+2026-12-14 13:08:02,074  INFO        >> saved  im_tired_of_being_gouged_buying_an_suv_could_break_my_rate_lock_and_double_my_17__726ab266.json
+2026-12-14 13:08:02,077  INFO        >> DB insert  id=25  title='‘I’m tired of being gouged’: Buying an SUV could break ...'
+2026-12-14 13:08:02,501  INFO        >> summary generated (168 chars)
+2026-12-14 13:08:02,506  INFO        >> saved  what_made_the_fed_change_its_tune_on_inflation_and_start_talking_tough_about_rai__82312c12.json
+2026-12-14 13:08:02,510  INFO        >> DB insert  id=26  title='What made the Fed change its tune on inflation — and st...'
+2026-12-14 13:08:02,676  INFO        >> summary generated (87 chars)
+2026-12-14 13:08:02,683  INFO        >> saved  micron_could_bump_nvidia_as_the_sp_500s_top_profit_grower_this_year_its_next_big__5da461a7.json
+2026-12-14 13:08:02,685  INFO        >> DB insert  id=27  title='Micron could bump Nvidia as the S&P 500’s top profit gr...'
+2026-12-14 13:08:02,872  INFO        >> summary generated (89 chars)
+2026-12-14 13:08:02,874  INFO        >> saved  markets_fear_tighter_fed_policy_will_choke_economic_growth_these_gauges_show_its__7e8efc1f.json
+2026-12-14 13:08:02,877  INFO        >> DB insert  id=28  title='Markets fear tighter Fed policy will choke economic gro...'
+2026-12-14 13:08:03,055  INFO        >> summary generated (117 chars)
+2026-12-14 13:08:03,057  INFO        >> saved  the_iran_war_is_costing_american_families_2340_each_the_feds_rate_hikes_could_ma__6109eed5.json
+2026-12-14 13:08:03,059  INFO        >> DB insert  id=29  title='The Iran war is costing American families $2,340 each. ...'
+2026-12-14 13:08:03,244  INFO        >> summary generated (100 chars)
+2026-12-14 13:08:03,249  INFO        >> saved  over_65_you_have_2_years_left_to_convert_to_a_roth_with_this_tax_break__0073b5c2.json
+2026-12-14 13:08:03,252  INFO        >> DB insert  id=30  title='Over 65? You have 2 years left to convert to a Roth wit...'
+2026-12-14 13:08:03,252  INFO      Fetching RSS -> Google News  (https://news.google.com/rss/search?q=when:24h+site:reuters.com/world/india&ceid=US:en&hl=en-US&gl=US)
+2026-12-14 13:08:03,956  INFO        Raw XML saved -> google_news_20261214_073803.xml  (16612 bytes)
+2026-12-14 13:08:03,977  INFO        Parsed 12 entries
+2026-12-14 13:08:03,980  INFO        Processing 10 / 12 entries from Google News
+2026-12-14 13:08:04,970  INFO        >> summary generated (451 chars)
+2026-12-14 13:08:04,977  INFO        >> saved  indias_indigo_cancels_over_230_flights_delays_870_due_to_microsoft_service_outag__0b5a2749.json
+2026-12-14 13:08:04,980  INFO        >> DB insert  id=31  title='India's IndiGo cancels over 230 flights, delays 870 due...'
+2026-12-14 13:08:05,688  INFO        >> summary generated (386 chars)
+2026-12-14 13:08:05,691  INFO        >> saved  gold_slips_on_fed_rate_hike_fears_inflation_data_in_focus_reuters__f4c6fbb7.json
+2026-12-14 13:08:05,700  INFO        >> DB insert  id=32  title='Gold slips on Fed rate-hike fears; inflation data in fo...'
+2026-12-14 13:08:06,353  INFO        >> summary generated (449 chars)
+2026-12-14 13:08:06,357  INFO        >> saved  one_dead_50_feared_trapped_after_coal_mine_explosion_in_eastern_india_reuters__a78b6a83.json
+2026-12-14 13:08:06,359  INFO        >> DB insert  id=33  title='One dead, 50 feared trapped after coal mine explosion i...'
+2026-12-14 13:08:07,070  INFO        >> summary generated (432 chars)
+2026-12-14 13:08:07,077  INFO        >> saved  carlsberg_seeks_265_billion_valuation_in_indias_fast_growing_beer_market_reuters__8e974a27.json
+2026-12-14 13:08:07,086  INFO        >> DB insert  id=34  title='Carlsberg seeks $2.65 billion valuation in India's fast...'
+2026-12-14 13:08:07,956  INFO        >> summary generated (459 chars)
+2026-12-14 13:08:07,958  INFO        >> saved  indias_spicejet_names_srga_co_as_new_auditor_in_race_to_file_results_raise_cash___e8ee4b34.json
+2026-12-14 13:08:07,961  INFO        >> DB insert  id=35  title='India's SpiceJet names SRGA & Co as new auditor in race...'
+2026-12-14 13:08:09,827  INFO        >> summary generated (442 chars)
+2026-12-14 13:08:09,832  INFO        >> saved  india_allows_unrestricted_duty_free_raw_sugar_imports_until_july_2027_reuters__885e6247.json
+2026-12-14 13:08:09,837  INFO        >> DB insert  id=36  title='India allows unrestricted duty-free raw sugar imports u...'
+2026-12-14 13:08:11,567  INFO        >> summary generated (429 chars)
+2026-12-14 13:08:11,571  INFO        >> saved  rupee_steady_goldman_sees_appeal_as_hedge_against_global_growth_worries_reuters__df1a1190.json
+2026-12-14 13:08:11,586  INFO        >> DB insert  id=37  title='Rupee steady; Goldman sees appeal as hedge against glob...'
+2026-12-14 13:08:12,290  INFO        >> summary generated (444 chars)
+2026-12-14 13:08:12,342  INFO        >> saved  indias_wholesale_prices_rise_1192_year_on_year_in_november_reuters__827ffa92.json
+2026-12-14 13:08:12,380  INFO        >> DB insert  id=38  title='India's wholesale prices rise 11.92% year-on-year in No...'
+2026-12-14 13:08:14,475  INFO        >> summary generated (467 chars)
+2026-12-14 13:08:14,478  INFO        >> saved  indias_maruti_suzuki_warns_of_output_disruption_after_fire_at_a_suppliers_facili__8f9b7372.json
+2026-12-14 13:08:14,481  INFO        >> DB insert  id=39  title='India's Maruti Suzuki warns of output disruption after ...'
+2026-12-14 13:08:15,090  INFO        >> summary generated (435 chars)
+2026-12-14 13:08:15,092  INFO        >> saved  indian_shares_subdued_as_investors_await_key_inflation_data_reuters__c8f8e49b.json
+2026-12-14 13:08:15,096  INFO        >> DB insert  id=40  title='Indian shares subdued as investors await key inflation ...'
+2026-12-14 13:08:15,108  INFO      
+STEP 1 DONE -> 20 new articles ingested
+2026-12-14 13:08:15,109  INFO      ============================================================
+2026-12-14 13:08:15,110  INFO      STEP 2 - AI PROCESSING  START
+2026-12-14 13:08:15,110  INFO      ============================================================
+2026-12-14 13:08:15,336  INFO      Processing 10 articles ...
+2026-12-14 13:08:15,337  INFO      
+  Article [23]: My wife and I bought a beach house in Orange County 15 years...
+2026-12-14 13:08:17,321  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:17,372  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:17,372  INFO      {"events": []}
+2026-12-14 13:08:17,372  INFO        -> 0 market events found
+2026-12-14 13:08:17,373  INFO      
+  Article [24]: I’m giving my grandkids money when they turn 25 — and the re...
+2026-12-14 13:08:18,019  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:18,020  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:18,020  INFO      {"events": []}
+2026-12-14 13:08:18,020  INFO        -> 0 market events found
+2026-12-14 13:08:18,026  INFO      
+  Article [25]: ‘I’m tired of being gouged’: Buying an SUV could break my ‘r...
+2026-12-14 13:08:18,776  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:18,777  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:18,778  INFO      {"events": []}
+2026-12-14 13:08:18,778  INFO        -> 0 market events found
+2026-12-14 13:08:18,778  INFO      
+  Article [26]: What made the Fed change its tune on inflation — and start t...
+2026-12-14 13:08:21,700  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:21,702  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:21,703  INFO      {"events":[{"event_text":"Federal Reserve officials have shifted to a notably hawkish stance, talking tough about and acting toward raising interest rates, reportedly because of inflation spillover effects.","event_type":"MACRO","entities":["Federal Reserve"]},{"event_text":"U.S. inflation has remained stubbornly high for more than a year, prompting the Fed's policy reassessment.","event_type":"MACRO","entities":["Federal Reserve","U.S. economy"]}]}
+2026-12-14 13:08:21,703  INFO        -> 2 market events found
+2026-12-14 13:08:21,711  INFO      
+  Article [27]: Micron could bump Nvidia as the S&P 500’s top profit grower ...
+2026-12-14 13:08:23,515  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:23,518  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:23,518  INFO      {"events":[{"event_text":"Micron Technology is scheduled to report quarterly financial results on Thursday, with expectations that its profit growth could surpass Nvidia's as the top among S&P 500 companies this year.","event_type":"EARNINGS","entities":["Micron Technology","MU","Nvidia","NVDA","S&P 500"]},{"event_text":"An ongoing memory-chip supply crunch is tightening supply and supporting strong pricing and profit growth for memory makers such as Micron.","event_type":"SUPPLY_CHAIN","entities":["Micron Technology","MU"]}]}
+2026-12-14 13:08:23,519  INFO        -> 2 market events found
+2026-12-14 13:08:23,522  INFO      
+  Article [28]: Markets fear tighter Fed policy will choke economic growth. ...
+2026-12-14 13:08:25,477  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:25,480  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:25,480  INFO      {"events": []}
+2026-12-14 13:08:25,480  INFO        -> 0 market events found
+2026-12-14 13:08:25,482  INFO      
+  Article [29]: The Iran war is costing American families $2,340 each. The F...
+2026-12-14 13:08:28,806  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:28,807  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:28,807  INFO      {"events":[{"event_text":"The Iran war is estimated to cost the average American family $2,340, with inflation showing up at the gas pump, grocery store and elsewhere since the conflict began.","event_type":"GEOPOLITICAL","entities":["Iran","United States"]},{"event_text":"Rising war-driven inflation is being felt across consumer prices, including gasoline and groceries, which adds to cost-of-living pressure on US households.","event_type":"MACRO","entities":["United States"]},{"event_text":"The Federal Reserve's possible interest rate hikes in response to inflation could worsen the economic burden on American families.","event_type":"MACRO","entities":["Federal Reserve"]}]}
+2026-12-14 13:08:28,807  INFO        -> 3 market events found
+2026-12-14 13:08:28,809  INFO      
+  Article [30]: Over 65? You have 2 years left to convert to a Roth with thi...
+2026-12-14 13:08:31,415  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:31,417  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:31,418  INFO      {"events":[{"event_text":"The Tax Cuts and Jobs Act's lower individual income tax rates are scheduled to expire at the end of 2025, which could raise future tax rates and strengthen the case for Roth IRA conversions, especially for people over 65.","event_type":"REGULATORY","entities":["IRS","U.S. Congress"]}]}
+2026-12-14 13:08:31,418  INFO        -> 1 market events found
+2026-12-14 13:08:31,420  INFO      
+  Article [31]: India's IndiGo cancels over 230 flights, delays 870 due to M...
+2026-12-14 13:08:33,295  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:33,296  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:33,297  INFO      {"events":[{"event_text":"IndiGo cancelled over 230 flights and delayed about 870 others due to a Microsoft service outage affecting its operations.","event_type":"SUPPLY_CHAIN","entities":["IndiGo","InterGlobe Aviation","Microsoft"]},{"event_text":"A Microsoft service outage disrupted IT systems, with effects felt by airlines such as IndiGo in India.","event_type":"OTHER","entities":["Microsoft","MSFT"]}]}
+2026-12-14 13:08:33,297  INFO        -> 2 market events found
+2026-12-14 13:08:33,298  INFO      
+  Article [32]: Gold slips on Fed rate-hike fears; inflation data in focus -...
+2026-12-14 13:08:34,317  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:34,318  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:34,318  INFO      {"events":[{"event_text":"Gold prices slipped as investors feared the Federal Reserve could raise interest rates, with upcoming inflation data in focus.","event_type":"MACRO","entities":["Gold","Federal Reserve"]}]}
+2026-12-14 13:08:34,319  INFO        -> 1 market events found
+2026-12-14 13:08:34,319  INFO      
+  Clustering 11 events into trends ...
+2026-12-14 13:08:40,870  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:08:40,871  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:08:40,872  INFO      {"trends":[{"trend_name":"Hawkish Fed Pivot on Sticky Inflation","trend_description":"The Federal Reserve is shifting toward a tougher policy stance, with talk and action pointing to possible rate hikes after inflation stayed elevated for over a year. Markets are already reacting, with gold slipping on fears of higher rates ahead of key inflation data, and the hikes themselves could add to household strain.","direction":"Bearish","event_indices":[0,1,6,10],"relevance_scores":[0.97,0.9,0.8,0.85]}, {"trend_name":"War-Driven Cost-of-Living Squeeze","trend_description":"The Iran conflict is feeding through to gasoline, groceries and other consumer prices, adding an estimated $2,340 to the average family's costs. This supply-shock inflation is intensifying household pressure and feeding the Fed's reassessment, with potential rate hikes compounding the burden.","direction":"Bearish","event_indices":[4,5,1,6],"relevance_scores":[0.95,0.92,0.55,0.5]}, {"trend_name":"Memory Chip Supercycle","trend_description":"A tight memory-chip supply is supporting strong pricing and profit growth for memory makers. Micron's earnings are expected to deliver profit growth that could top Nvidia's among S&P 500 companies, signaling a strong upcycle in semiconductors beyond AI GPUs.","direction":"Bullish","event_indices":[2,3],"relevance_scores":[0.95,0.95]}, {"trend_name":"Cloud/IT Concentration Risk and Operational Outages","trend_description":"A Microsoft service outage disrupted IT systems and caused significant knock-on effects for airlines like IndiGo, including hundreds of cancellations and delays. It highlights systemic dependence on a few cloud and software providers and the operational risk that creates.","direction":"Bearish","event_indices":[8,9],"relevance_scores":[0.97,0.97]}, {"trend_name":"Tax Policy Sunset Planning","trend_description":"The scheduled expiration of TCJA lower individual income tax rates at the end of 2025 is pushing tax-planning strategies such as Roth IRA conversions. Anticipated higher future tax rates are shaping retirement and financial planning decisions.","direction":"Unknown","event_indices":[7],"relevance_scores":[0.8]}]}
+2026-12-14 13:08:40,872  INFO        -> 5 trends identified
+2026-12-14 13:08:40,887  INFO      
+  Distilling 5 trends into investment themes ...
+2026-12-14 13:08:40,891  INFO        -> Loaded 18 existing investment themes from database
+2026-12-14 13:09:00,729  INFO      HTTP Request: POST https://claude2026-resource.services.ai.azure.com/anthropic/v1/messages "HTTP/1.1 200 OK"
+2026-12-14 13:09:00,731  INFO      RAW CLAUDE RESPONSE:
+2026-12-14 13:09:00,731  INFO      
+{
+  "themes": [
+    {
+      "theme_id": 12,
+      "theme_name": "Monetary Policy & Interest Rate Cycle",
+      "theme_description": "Market implications of central-bank policy, interest-rate cycles, liquidity, financial conditions and transitions between monetary tightening, easing and normalization regimes.",
+      "category": "Macro & Capital Markets",
+      "classification_guidance": "Use when the primary investment narrative concerns central-bank decisions, interest-rate increases or cuts, monetary tightening or easing, yield-curve changes, liquidity conditions or monetary-policy divergence.",
+      "trend_indices": [0],
+      "match_reason": "The trend is about the Federal Reserve shifting toward a hawkish stance and possible rate hikes. That is a central-bank tightening narrative.",
+      "sector_tags": [
+        {
+          "sector": "Real Estate",
+          "sentiment": "Negative",
+          "confidence": 0.8,
+          "rationale": "Higher rates raise financing costs and pressure property valuations and REIT cap rates."
+        },
+        {
+          "sector": "Information Technology",
+          "sentiment": "Negative",
+          "confidence": 0.6,
+          "rationale": "Long-duration growth equities are sensitive to higher discount rates."
+        },
+        {
+          "sector": "Utilities",
+          "sentiment": "Negative",
+          "confidence": 0.6,
+          "rationale": "Utilities are leveraged and bond-proxy-like, so they tend to suffer when yields rise."
+        },
+        {
+          "sector": "Financials",
+          "sentiment": "Mixed",
+          "confidence": 0.55,
+          "rationale": "Banks may gain net interest margin from higher rates, but credit quality and loan demand could weaken."
+        },
+        {
+          "sector": "Materials",
+          "sentiment": "Negative",
+          "confidence": 0.5,
+          "rationale": "Gold and precious-metal miners are pressured as expectations of higher rates weigh on gold prices."
+        },
+        {
+          "sector": "Consumer Discretionary",
+          "sentiment": "Negative",
+          "confidence": 0.55,
+          "rationale": "Higher borrowing costs add to household strain and weigh on discretionary spending."
+        }
+      ]
+    },
+    {
+      "theme_id": 13,
+      "theme_name": "Inflation & Cost Pressures",
+      "theme_description": "Investment implications of persistent, accelerating or declining inflation across wages, commodities, energy, goods, services and corporate input costs.",
+      "category": "Macro & Capital Markets",
+      "classification_guidance": "Use when the primary investment narrative concerns inflation, disinflation, wage pressures, commodity-driven inflation, energy prices, input costs, pricing pressure or corporate pricing power.",
+      "trend_indices": [1],
+      "match_reason": "The trend describes a conflict-driven supply shock lifting gasoline, grocery and consumer prices. That is an inflation and cost-pressure narrative. The Fed reaction is secondary.",
+      "sector_tags": [
+        {
+          "sector": "Consumer Discretionary",
+          "sentiment": "Negative",
+          "confidence": 0.75,
+          "rationale": "Higher fuel and grocery bills squeeze household budgets and reduce discretionary spending."
+        },
+        {
+          "sector": "Consumer Staples",
+          "sentiment": "Mixed",
+          "confidence": 0.55,
+          "rationale": "Staples retain demand and some pricing power, but face input-cost and margin pressure."
+        },
+        {
+          "sector": "Energy",
+          "sentiment": "Positive",
+          "confidence": 0.65,
+          "rationale": "Conflict-driven supply disruption tends to support oil and gas prices and producer earnings."
+        },
+        {
+          "sector": "Industrials",
+          "sentiment": "Negative",
+          "confidence": 0.5,
+          "rationale": "Transportation-heavy industries face higher fuel and input costs."
+        }
+      ]
+    },
+    {
+      "theme_id": 1,
+      "theme_name": "Artificial Intelligence, Automation & Advanced Computing",
+      "theme_description": "Structural adoption and commercialization of artificial intelligence, machine learning, intelligent software, robotics, automation, semiconductors and advanced computing technologies across industries.",
+      "category": "Technology & Innovation",
+      "classification_guidance": "Use when the primary investment narrative concerns AI adoption, generative AI, machine learning, AI agents, robotics, automation, autonomous systems, semiconductors, GPUs, AI accelerators or advanced computing.",
+      "trend_indices": [2],
+      "match_reason": "The trend concerns a semiconductor upcycle in memory chips, with tight supply, strong pricing and profit growth for makers such as Micron. This is a semiconductor and advanced-computing narrative.",
+      "sector_tags": [
+        {
+          "sector": "Information Technology",
+          "sentiment": "Positive",
+          "confidence": 0.9,
+          "rationale": "Memory and semiconductor makers benefit from tight supply, firm pricing and rapid profit growth."
+        },
+        {
+          "sector": "Industrials",
+          "sentiment": "Positive",
+          "confidence": 0.3,
+          "rationale": "Semiconductor equipment and capital goods suppliers may see higher demand as capacity expands."
+        }
+      ]
+    },
+    {
+      "theme_id": 3,
+      "theme_name": "Cybersecurity & Digital Trust",
+      "theme_description": "Growing demand for cybersecurity, identity protection, privacy, data protection and resilient digital infrastructure as economic activity becomes increasingly digital.",
+      "category": "Technology & Innovation",
+      "classification_guidance": "Use when the primary investment narrative concerns cybersecurity spending, cyber threats, data protection, cloud security, network security, identity management, digital trust or protection of critical digital infrastructure.",
+      "trend_indices": [3],
+      "match_reason": "The trend is about systemic dependence on a few cloud and software providers and the operational risk it creates for business continuity. This is a resilience-of-critical-digital-infrastructure narrative, not infrastructure expansion. It is a moderate rather than exact fit.",
+      "sector_tags": [
+        {
+          "sector": "Industrials",
+          "sentiment": "Negative",
+          "confidence": 0.7,
+          "rationale": "Airlines and other transport operators face cancellations, delays and cost impact when IT systems fail."
+        },
+        {
+          "sector": "Information Technology",
+          "sentiment": "Mixed",
+          "confidence": 0.55,
+          "rationale": "Major cloud and software vendors face reputational and liability risk, while resilience and security providers may gain demand."
+        }
+      ]
+    },
+    {
+      "theme_id": 14,
+      "theme_name": "Fiscal Policy & Government Investment",
+      "theme_description": "Market effects of government spending, fiscal stimulus, taxation, deficits, sovereign debt, subsidies, infrastructure programs and strategic industrial policy.",
+      "category": "Macro & Capital Markets",
+      "classification_guidance": "Use when the primary investment narrative concerns fiscal policy, public spending, sovereign borrowing, taxation, government subsidies, fiscal stimulus, infrastructure programs or government-led strategic investment.",
+      "trend_indices": [4],
+      "match_reason": "The trend concerns the scheduled expiration of TCJA individual income tax rates and the tax-planning behavior it prompts. This is a taxation and fiscal-policy narrative.",
+      "sector_tags": [
+        {
+          "sector": "Financials",
+          "sentiment": "Positive",
+          "confidence": 0.45,
+          "rationale": "Wealth managers, brokerages and retirement-account providers may see more conversion and planning activity."
+        },
+        {
+          "sector": "Consumer Discretionary",
+          "sentiment": "Mixed",
+          "confidence": 0.3,
+          "rationale": "Higher future tax rates could reduce disposable income, though the timing and size of the impact are uncertain."
+        }
+      ]
+    }
+  ]
+}
+
+2026-12-14 13:09:00,733  INFO        -> 5 themes identified
+2026-12-14 13:09:00,753  INFO      
+============================================================
+2026-12-14 13:09:00,754  INFO        THEMES STORED: 18
+2026-12-14 13:09:00,757  INFO      
+  > THEME: Artificial Intelligence, Automation & Advanced Computing
+2026-12-14 13:09:00,757  INFO          Structural adoption and commercialization of artificial intelligence, machine learning, intelligent 
+2026-12-14 13:09:00,757  INFO          - Sector: Semiconductors                  Sentiment: Positive    Confidence: 0.85
+2026-12-14 13:09:00,757  INFO          - Sector: Software                        Sentiment: Negative    Confidence: 0.80
+2026-12-14 13:09:00,757  INFO          - Sector: Information Technology          Sentiment: Positive    Confidence: 0.90
+2026-12-14 13:09:00,758  INFO          - Sector: Industrials                     Sentiment: Positive    Confidence: 0.30
+2026-12-14 13:09:00,759  INFO      
+  > THEME: Digital Infrastructure & Cloud
+2026-12-14 13:09:00,759  INFO          Expansion of infrastructure supporting the digital economy, including cloud computing, data centers,
+2026-12-14 13:09:00,759  INFO          - Sector: Data Center & Digital Infrastructure  Sentiment: Mixed       Confidence: 0.70
+2026-12-14 13:09:00,760  INFO          - Sector: Information Technology          Sentiment: Mixed       Confidence: 0.55
+2026-12-14 13:09:00,761  INFO      
+  > THEME: Cybersecurity & Digital Trust
+2026-12-14 13:09:00,761  INFO          Growing demand for cybersecurity, identity protection, privacy, data protection and resilient digita
+2026-12-14 13:09:00,761  INFO          - Sector: Industrials                     Sentiment: Negative    Confidence: 0.70
+2026-12-14 13:09:00,761  INFO          - Sector: Information Technology          Sentiment: Mixed       Confidence: 0.55
+2026-12-14 13:09:00,762  INFO      
+  > THEME: Digital Finance & Financial Innovation
+2026-12-14 13:09:00,762  INFO          Transformation of financial services through digital payments, fintech, blockchain, tokenization, di
+2026-12-14 13:09:00,763  INFO      
+  > THEME: Energy Transition, Electrification & Power Infrastructure
+2026-12-14 13:09:00,763  INFO          Structural transformation of energy systems through renewable generation, electrification, energy st
+2026-12-14 13:09:00,763  INFO      
+  > THEME: Critical Resources & Natural Capital
+2026-12-14 13:09:00,763  INFO          Strategic demand and supply dynamics affecting critical minerals, metals, water, food systems and ot
+2026-12-14 13:09:00,764  INFO          - Sector: Materials                       Sentiment: Positive    Confidence: 0.55
+2026-12-14 13:09:00,764  INFO          - Sector: Consumer Discretionary          Sentiment: Neutral     Confidence: 0.30
+2026-12-14 13:09:00,764  INFO      
+  > THEME: Healthcare Innovation & Longevity
+2026-12-14 13:09:00,764  INFO          Structural transformation of healthcare through biotechnology, innovative medicines, medical technol
+2026-12-14 13:09:00,765  INFO      
+  > THEME: Demographic & Consumer Transformation
+2026-12-14 13:09:00,765  INFO          Structural changes in population, household behavior, workforce composition and consumption patterns
+2026-12-14 13:09:00,766  INFO      
+  > THEME: Geopolitical Fragmentation, Defense & Security
+2026-12-14 13:09:00,766  INFO          Investment implications of increasing geopolitical competition, economic fragmentation, trade restri
+2026-12-14 13:09:00,766  INFO          - Sector: Consumer Staples                Sentiment: Mixed       Confidence: 0.50
+2026-12-14 13:09:00,766  INFO          - Sector: Materials                       Sentiment: Neutral     Confidence: 0.40
+2026-12-14 13:09:00,766  INFO          - Sector: Industrials                     Sentiment: Neutral     Confidence: 0.30
+2026-12-14 13:09:00,767  INFO      
+  > THEME: Supply Chain Resilience & Reshoring
+2026-12-14 13:09:00,767  INFO          Restructuring of global supply chains toward greater resilience, diversification, localization, resh
+2026-12-14 13:09:00,767  INFO      
+  > THEME: Industrial Modernization & Infrastructure
+2026-12-14 13:09:00,768  INFO          Long-term investment in manufacturing capacity, industrial modernization, physical infrastructure, t
+2026-12-14 13:09:00,768  INFO      
+  > THEME: Monetary Policy & Interest Rate Cycle
+2026-12-14 13:09:00,768  INFO          Market implications of central-bank policy, interest-rate cycles, liquidity, financial conditions an
+2026-12-14 13:09:00,769  INFO          - Sector: Real Estate                     Sentiment: Negative    Confidence: 0.75
+2026-12-14 13:09:00,769  INFO          - Sector: Utilities                       Sentiment: Negative    Confidence: 0.65
+2026-12-14 13:09:00,769  INFO          - Sector: Financials                      Sentiment: Mixed       Confidence: 0.55
+2026-12-14 13:09:00,769  INFO          - Sector: Information Technology          Sentiment: Negative    Confidence: 0.50
+2026-12-14 13:09:00,769  INFO          - Sector: Information Technology          Sentiment: Negative    Confidence: 0.80
+2026-12-14 13:09:00,769  INFO          - Sector: Energy                          Sentiment: Negative    Confidence: 0.65
+2026-12-14 13:09:00,769  INFO          - Sector: Financials                      Sentiment: Negative    Confidence: 0.55
+2026-12-14 13:09:00,769  INFO          - Sector: Real Estate                     Sentiment: Negative    Confidence: 0.80
+2026-12-14 13:09:00,769  INFO          - Sector: Information Technology          Sentiment: Negative    Confidence: 0.60
+2026-12-14 13:09:00,769  INFO          - Sector: Utilities                       Sentiment: Negative    Confidence: 0.60
+2026-12-14 13:09:00,770  INFO          - Sector: Financials                      Sentiment: Mixed       Confidence: 0.55
+2026-12-14 13:09:00,770  INFO          - Sector: Materials                       Sentiment: Negative    Confidence: 0.50
+2026-12-14 13:09:00,770  INFO          - Sector: Consumer Discretionary          Sentiment: Negative    Confidence: 0.55
+2026-12-14 13:09:00,771  INFO      
+  > THEME: Inflation & Cost Pressures
+2026-12-14 13:09:00,771  INFO          Investment implications of persistent, accelerating or declining inflation across wages, commodities
+2026-12-14 13:09:00,771  INFO          - Sector: Consumer Discretionary          Sentiment: Negative    Confidence: 0.75
+2026-12-14 13:09:00,771  INFO          - Sector: Consumer Staples                Sentiment: Mixed       Confidence: 0.55
+2026-12-14 13:09:00,772  INFO          - Sector: Energy                          Sentiment: Positive    Confidence: 0.65
+2026-12-14 13:09:00,772  INFO          - Sector: Industrials                     Sentiment: Negative    Confidence: 0.50
+2026-12-14 13:09:00,773  INFO      
+  > THEME: Fiscal Policy & Government Investment
+2026-12-14 13:09:00,773  INFO          Market effects of government spending, fiscal stimulus, taxation, deficits, sovereign debt, subsidie
+2026-12-14 13:09:00,773  INFO          - Sector: Financials                      Sentiment: Positive    Confidence: 0.45
+2026-12-14 13:09:00,773  INFO          - Sector: Consumer Discretionary          Sentiment: Mixed       Confidence: 0.30
+2026-12-14 13:09:00,774  INFO      
+  > THEME: Capital Markets, M&A & Corporate Restructuring
+2026-12-14 13:09:00,775  INFO          Market developments resulting from mergers, acquisitions, IPOs, private capital activity, corporate 
+2026-12-14 13:09:00,776  INFO      
+  > THEME: Precious Metals & Safe-Haven Assets
+2026-12-14 13:09:00,777  INFO          Investment dynamics of gold and other precious metals as stores of value and portfolio hedges, drive
+2026-12-14 13:09:00,777  INFO          - Sector: Materials                       Sentiment: Mixed       Confidence: 0.70
+2026-12-14 13:09:00,777  INFO          - Sector: Financials                      Sentiment: Neutral     Confidence: 0.30
+2026-12-14 13:09:00,777  INFO          - Sector: Materials                       Sentiment: Positive    Confidence: 0.80
+2026-12-14 13:09:00,777  INFO          - Sector: Financials                      Sentiment: Neutral     Confidence: 0.30
+2026-12-14 13:09:00,779  INFO      
+  > THEME: Emerging Market Capital Flows & Currency Pressure
+2026-12-14 13:09:00,779  INFO          Investment implications of foreign and domestic capital flows, currency depreciation, central-bank F
+2026-12-14 13:09:00,779  INFO          - Sector: Financials                      Sentiment: Negative    Confidence: 0.60
+2026-12-14 13:09:00,779  INFO          - Sector: Information Technology          Sentiment: Positive    Confidence: 0.40
+2026-12-14 13:09:00,779  INFO          - Sector: Materials                       Sentiment: Negative    Confidence: 0.50
+2026-12-14 13:09:00,779  INFO          - Sector: Energy                          Sentiment: Negative    Confidence: 0.35
+2026-12-14 13:09:00,781  INFO      
+  > THEME: Corporate Financial Distress & Credit Risk
+2026-12-14 13:09:00,781  INFO          Investment implications of corporate liquidity crises, solvency stress, trading suspensions, emergen
+2026-12-14 13:09:00,781  INFO          - Sector: Industrials                     Sentiment: Negative    Confidence: 0.80
+2026-12-14 13:09:00,781  INFO          - Sector: Financials                      Sentiment: Negative    Confidence: 0.45
+2026-12-14 13:09:00,781  INFO          - Sector: Consumer Discretionary          Sentiment: Negative    Confidence: 0.35
+2026-12-14 13:09:00,781  INFO      ============================================================
+2026-12-14 13:09:00,782  INFO      
+STEP 2 DONE
+2026-12-14 13:09:00,782  INFO      [Step 3] Matching client holdings to themes...
+2026-12-14 13:09:00,804  INFO      Loaded 18 themes covering 12 distinct sectors.
+2026-12-14 13:09:00,815  INFO      Processing 3 client(s)...
+2026-12-14 13:09:00,853  INFO        [AB345678] Arjun Mehta -> 6 theme(s) matched: ['Artificial Intelligence, Automation & Advanced Computing', 'Monetary Policy & Interest Rate Cycle', 'Fiscal Policy & Government Investment', 'Precious Metals & Safe-Haven Assets', 'Emerging Market Capital Flows & Currency Pressure', 'Corporate Financial Distress & Credit Risk']
+2026-12-14 13:09:00,888  INFO        [CD901234] Priya Sharma -> 5 theme(s) matched: ['Monetary Policy & Interest Rate Cycle', 'Fiscal Policy & Government Investment', 'Precious Metals & Safe-Haven Assets', 'Emerging Market Capital Flows & Currency Pressure', 'Corporate Financial Distress & Credit Risk']
+2026-12-14 13:09:00,911  INFO        [EF567890] Rahul Gupta -> 5 theme(s) matched: ['Monetary Policy & Interest Rate Cycle', 'Fiscal Policy & Government Investment', 'Precious Metals & Safe-Haven Assets', 'Emerging Market Capital Flows & Currency Pressure', 'Corporate Financial Distress & Credit Risk']
+2026-12-14 13:09:00,912  INFO      [Step 3] Done. 3 client(s), 16 theme match(es).
+2026-12-14 13:09:00,912  INFO      
+[OK]  Pipeline run completed successfully.
+

@@ -1,0 +1,13 @@
+{
+  "servers": {
+    "wealth-mcp": {
+      "type": "stdio",
+      "command": "${workspaceFolder}\\rm-mcp-server\\.venv\\Scripts\\python.exe",
+      "args": ["-m", "wealth_mcp"],
+      "env": {
+        "WEALTH_MCP_BACKEND_BASE_URL": "http://localhost:9090",
+        "WEALTH_MCP_LOG_LEVEL": "INFO"
+      }
+    }
+  }
+}

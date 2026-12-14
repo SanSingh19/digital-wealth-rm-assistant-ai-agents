@@ -1,0 +1,23 @@
+# local configuration, never committed
+.env
+.env.local
+!../AgentAI/copilot-agent/.env.example
+
+# generated data files, rebuilt by scripts\build_kbc_db.py
+data/
+*.db
+*.db-journal
+*.sqlite
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# leftovers
+*.bak
+*.log
+has context menu

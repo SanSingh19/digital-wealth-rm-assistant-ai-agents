@@ -1,0 +1,6 @@
+fastmcp>=2.0
+requests>=2.31
+pydantic>=2.5
+
+[dev]
+pytest>=8.0
