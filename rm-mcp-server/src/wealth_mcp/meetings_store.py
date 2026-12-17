@@ -183,7 +183,15 @@ def insert_meeting(
     to exist first. It therefore starts as PENDING and is updated afterwards,
     which is also what Spring does across its two saves.
     """
+    # Map client ID to meeting title
+    CLIENT_TITLE_MAP = { 1: "Mr", 2: "Mrs", 3: "Mr"}
+    title = CLIENT_TITLE_MAP.get(int(client_id))
+
     now = _now()
+    # Convert meeting time into full database format
+    formatted_time = datetime.strptime(
+        meeting_time[:5], "%H:%M"
+    ).strftime("%H:%M:%S.%f")
     cursor = conn.execute(
         f"INSERT INTO {MEETINGS_TABLE} "
         f"(rm_id, client_id, title, location, platform, date, time, "
@@ -196,7 +204,7 @@ def insert_meeting(
             location,
             platform,
             meeting_date,
-            meeting_time,
+            formatted_time,
             duration_minutes,
             STATUS_SCHEDULED,
             PROVIDER_PENDING,

@@ -326,6 +326,8 @@ class RelationshipManager(Base):
 
     rm_code = Column(String(32), unique=True, nullable=False)
     name = Column(String(256), nullable=False)
+    calendar_id = Column(String(255), nullable=True)
+    email = Column(String(255), nullable=True)
 
     clients = relationship(
         "Client",

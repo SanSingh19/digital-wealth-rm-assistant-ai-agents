@@ -36,8 +36,8 @@ from config.settings import DATABASE_URL
 # ---------------- Relationship Managers -----------------------
 
 RMS = [
-    {"id": 1001, "rm_code": "RM001", "name": "John Smith"},
-    {"id": 1002, "rm_code": "RM002", "name": "Sarah Lee"},
+    {"id": 1001, "rm_code": "RM001", "name": "John Smith","email":"patilmayur9988@gmail.com"},
+    {"id": 1002, "rm_code": "RM002", "name": "Sarah Lee","email":"sarahlee21@gmail.com"},
 ]
 
 # ==============================================
@@ -1118,6 +1118,7 @@ CLIENTS = [
         "rm_id": 1001,
         "age":50,
         "phone":"+91-9923456789",
+        "email":"mayurams2109@gmail.com",
         "profession":"Entrepreneur (TECH)",
         "preference":"ESG Leader",
         "service_model":"Advisory - Active Advice",
@@ -1189,6 +1190,7 @@ CLIENTS = [
         "rm_id":1001,
         "age":40,
         "phone":"+91-9812345678",
+        "email":"priyasharma9988@gmail.com",
         "profession":"AI Engineer",
         "preference":"Standard",
         "service_model":"Advisory - Active Advice",
@@ -1254,6 +1256,7 @@ CLIENTS = [
         "rm_id":1002,
         "age":60,
         "phone":"+91-9876543210",
+        "email":"rahul9988@gmail.com",
         "profession":"Retired Industrialist",
         "preference":"No specific preference",
         "service_model":"Discretionary - Conservative",
@@ -1567,7 +1570,8 @@ def seed_all_clients():
                     RelationshipManager(
                         id=rm["id"],
                         rm_code=rm["rm_code"],
-                        name=rm["name"]
+                        name=rm["name"],
+                        email=rm["email"]
                     )
                 )
 
@@ -1594,7 +1598,7 @@ def seed_all_clients():
                 name=data["name"],
                 rm_id=data["rm_id"],
                 risk_profile=data["risk"],
-                email=f"{data['code'].lower()}@demo.com",
+                email=data["email"],
                 phone=data["phone"],
                 age=data["age"],
                 profession=data["profession"],

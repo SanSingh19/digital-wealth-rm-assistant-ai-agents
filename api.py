@@ -13,7 +13,7 @@ import logging
 from datetime import datetime, date
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Depends
+from fastapi import FastAPI, HTTPException, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy.orm import Session, joinedload
@@ -21,7 +21,19 @@ from sqlalchemy.orm import Session, joinedload
 from pathlib import Path
 from datetime import date
 import shutil
+import os
+import hmac
+import sys
+from pathlib import Path
+COPILOT_AGENT_PATH = (
+    Path(__file__).resolve().parent
+    / "AgentAI"
+    / "copilot-agent"
+)
 
+sys.path.insert(0, str(COPILOT_AGENT_PATH))
+
+from app.meeting_actions_agent import process_meeting_action_items
 from fastapi import UploadFile, File, Form, HTTPException
 
 from models import (
@@ -68,6 +80,29 @@ def get_db():
     finally:
         db.close()
 
+def verify_meeting_actions_secret(
+    supplied_secret: str | None
+) -> None:
+
+    expected_secret = os.getenv("COPILOT_SHARED_SECRET")
+
+    if not expected_secret:
+        raise HTTPException(
+            status_code=503,
+            detail="Meeting actions authentication is not configured"
+        )
+
+    if (
+        not supplied_secret
+        or not hmac.compare_digest(
+            supplied_secret,
+            expected_secret
+        )
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorised"
+        )
 
 # ═══════════════════════════════════════════════
 #  RESPONSE SCHEMAS
@@ -127,6 +162,18 @@ class MeetingOut(BaseModel):
 class MeetingSummaryRequest(BaseModel):
     client_id: int
     meeting_id: int
+
+class MeetingActionsRequest(BaseModel):
+    summaryId: int
+    clientId: str
+    rmId: str
+    actionItems: list[str]
+
+class MeetingActionsResponse(BaseModel):
+    summaryId: int
+    status: str
+    message: str
+    actions: list[dict]
 
 class MeetingSummaryOut(BaseModel):
     main_discussion_points: Optional[list]
@@ -494,6 +541,95 @@ def generate_meeting_summary_api(request: MeetingSummaryRequest):
         "client_id": request.client_id,
         "meeting_id": request.meeting_id
     }
+
+
+@app.post(
+    "/agent/meeting-actions",
+    response_model=MeetingActionsResponse
+)
+async def process_meeting_actions(
+    request: MeetingActionsRequest,
+    x_copilot_secret: str | None = Header(default=None),
+    db: Session = Depends(get_db)
+):
+
+    verify_meeting_actions_secret(x_copilot_secret)
+
+    if request.summaryId <= 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid meeting summary ID"
+        )
+
+    action_items = [
+        item.strip()
+        for item in request.actionItems
+        if item and item.strip()
+    ]
+
+    if not action_items:
+        raise HTTPException(
+            status_code=400,
+            detail="No valid action items provided"
+        )
+
+    client = (
+        db.query(Client)
+        .filter(
+            Client.client_code == request.clientId.strip().upper()
+        )
+        .first()
+    )
+
+    if client is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Client not found"
+        )
+
+    rm_id = request.rmId.strip()
+
+    if rm_id.upper().startswith("RM-"):
+        rm_id = rm_id[3:]
+
+    if str(client.rm_id).strip() != rm_id:
+        raise HTTPException(
+            status_code=403,
+            detail="Client is not assigned to this RM"
+        )
+
+    allowed_clients = [client.client_code]
+
+    try:
+
+        result = await process_meeting_action_items(
+            summary_id=request.summaryId,
+            client_id=client.client_code,
+            rm_id=rm_id,
+            action_items=action_items,
+            allowed_clients=allowed_clients
+        )
+
+        return result
+
+    except PermissionError:
+        raise HTTPException(
+            status_code=403,
+            detail="Client is not authorised"
+        )
+
+    except Exception:
+
+        log.exception(
+            "Meeting actions processing failed for summaryId=%s",
+            request.summaryId
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to process meeting actions"
+        )
+
 
 @app.get("/clients/{client_id}/transactions", response_model=list[TransactionOut])
 def get_client_transactions(client_id: int, db: Session = Depends(get_db)):

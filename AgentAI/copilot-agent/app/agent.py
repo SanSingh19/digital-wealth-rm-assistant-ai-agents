@@ -182,7 +182,7 @@ class AnthropicPlanner:
             "https://claude2026-resource.services.ai.azure.com/anthropic").rstrip("/")
         self._auth_header = os.getenv("MODEL_AUTH_HEADER", "x-api-key")
 
-    async def _call(self, messages: list[dict[str, str]]) -> str:
+    async def _call(self, messages: list[dict[str, str]],system: str | None = None) -> str:
 
         async with httpx.AsyncClient(timeout=self._timeout) as client:
             response: httpx.Response = await client.post(
@@ -195,20 +195,29 @@ class AnthropicPlanner:
                 json={
                     "model": self._model,
                     "max_tokens": self._max_tokens,
-                    # Deterministic: the same sentence must mint the same card
-                    # twice, or a demo becomes a different demo every run.
-                    "system": SYSTEM,
+                    "system": system if system is not None else SYSTEM,
                     "messages": messages,
                 },
             )
             if response.status_code >= 400:
-                # Surface the provider's own message. Without this the RM sees a
-                # stack trace and nobody can tell a bad key from a bad deployment.
                 raise ModelUnavailable(
                     f"model call failed ({response.status_code}): {response.text[:300]}")
             body = response.json()
-        return "".join(b.get("text", "") for b in body.get("content", [])
-                       if isinstance(b, dict))
+
+        text = "".join(
+            b.get("text", "")
+            for b in body.get("content", [])
+            if isinstance(b, dict) and b.get("type") == "text"
+        )
+        stop_reason = body.get("stop_reason")
+        if not text.strip() or stop_reason not in (None, "end_turn"):
+            log.warning(
+                "Model response notice: stop_reason=%s, usage=%s, content_types=%s",
+                stop_reason,
+                body.get("usage"),
+                [b.get("type") for b in body.get("content", []) if isinstance(b, dict)],
+            )
+        return text
 
     async def plan(self, *, message, decision, observations, catalogue,
                    history=()) -> Plan:

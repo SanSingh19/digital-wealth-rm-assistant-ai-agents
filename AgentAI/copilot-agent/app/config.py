@@ -68,7 +68,7 @@ class Settings:
     # --- model ---
     model_key: str = ""
     model_name: str = "claude-sonnet-4-5"
-    model_max_tokens: int = 700
+    model_max_tokens: int = 4000
 
     latency_log: bool = field(default=True, kw_only=True)
 
